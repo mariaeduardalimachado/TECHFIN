@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Ajusta a página para celulares e computadores -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Categorias | TechFin</title>
+
+    <!-- Fontes do projeto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS da página -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/categorias.css">
+
+</head>
+
+<body class="area-logada">
+
+    <!-- A div pagina organiza o menu e o conteúdo -->
+    <div class="pagina">
+
+        <!-- MENU LATERAL (igual em todas as páginas internas)
+         A classe "ativo" destaca a página em que estamos. -->
+    <aside class="menu-lateral">
+      <div class="marca">
+        <img src="../img/logo.png" alt="Logo do TechFin" class="logo-marca">
+        <span>TechFin</span>
+      </div>
+      <nav>
+        <a href="../dashboard/dashboard.html"><i class="fa-solid fa-house"></i>Dashboard</a>
+        <a href="../lancamentos/lancamentos.html"><i class="fa-solid fa-right-left"></i>Lançamentos</a>
+        <a href="../categorias/categorias.html" class="ativo"><i class="fa-solid fa-layer-group"></i>Categorias</a>
+        <a href="../metas/metas.html"><i class="fa-solid fa-bullseye"></i>Metas</a>
+        <a href="../relatorios/relatorios.html"><i class="fa-solid fa-chart-simple"></i>Relatórios</a>
+        <a href="../sobre/sobre.html"><i class="fa-solid fa-circle-info"></i>Sobre</a>
+        <a href="../login/login.html" class="sair"><i class="fa-solid fa-right-from-bracket"></i>Sair</a>
+      </nav>
+    </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo">
+
+            <!-- CABEÇALHO -->
+            <header class="topo">
+
+                <div>
+
+                    <h1>Categorias</h1>
+
+                    <p>
+                        Organize suas receitas e despesas.
+                    </p>
+
+                </div>
+
+                <div class="topo-acoes">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <i class="fa-solid fa-circle-user avatar"></i>
+
+                </div>
+
+            </header>
+
+
+            <!-- FORMULÁRIO DE CATEGORIAS -->
+            <section class="painel">
+
+                <h2 id="titulo-formulario">Nova categoria</h2>
+
+                <p class="descricao-painel">
+                    Cadastre uma categoria para organizar seus lançamentos financeiros.
+                </p>
+
+                <form id="form-categoria">
+
+                    <!-- Nome da categoria -->
+                    <div class="campo-form">
+
+                        <label for="nome-categoria">
+                            Nome da categoria
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nome-categoria"
+                            placeholder="Ex.: Alimentação"
+                            maxlength="40"
+                            required>
+
+                    </div>
+
+
+                    <!-- Tipo da categoria -->
+                    <div class="campo-form">
+
+                        <label for="tipo-categoria">
+                            Tipo
+                        </label>
+
+                        <select id="tipo-categoria" required>
+
+                            <option value="despesa">
+                                Despesa
+                            </option>
+
+                            <option value="receita">
+                                Receita
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Botão salvar -->
+                    <div class="acoes-form">
+
+                        <button type="submit" id="botao-salvar">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                            Salvar categoria
+
+                        </button>
+
+                        <button
+                            type="button"
+                            id="botao-cancelar"
+                            class="btn-cancelar"
+                            hidden>
+
+                            Cancelar edição
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- LISTA DE CATEGORIAS -->
+            <section class="painel">
+
+                <div class="titulo-lista">
+
+                    <div>
+
+                        <h2>Minhas categorias</h2>
+
+                        <p class="descricao-painel">
+                            Categorias cadastradas no sistema.
+                        </p>
+
+                    </div>
+
+                    <span class="contador" id="contador-categorias">
+                        0 categorias
+                    </span>
+
+                </div>
+
+
+                <!-- Lista criada pelo JavaScript -->
+                <div class="lista-categorias" id="lista-categorias">
+
+                    <!-- O JavaScript cria os cartões aqui -->
+
+                </div>
+
+
+                <!-- Mensagem quando não existem categorias -->
+                <p class="vazio" id="aviso-vazio">
+
+                    Nenhuma categoria cadastrada ainda.
+
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+<script src="../js/storage.js"></script>
+<script src="js/categorias.js"></script>
+
+</body>
+
+</html>

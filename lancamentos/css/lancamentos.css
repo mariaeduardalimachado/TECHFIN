@@ -1,0 +1,201 @@
+
+/* Estilos da página lançamentos - Erick */
+
+/* Espaço dos paineis da pagina */
+.conteudo .painel{
+    margin-bottom: 24px;
+}
+
+/* Para o form-lancamento virar uma grade de 2 colunas */
+#form-lancamento{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* 16 px entre as linha e 20 px entre as colunas */
+    gap: 16px 20px;
+}
+
+/* para organizar cada campo, colocar label em cima e input embaixo */
+.campo-form{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+/* texto de cada campo acima */
+.campo-form label{
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+}
+
+/* aparencia dos campos: texto, numero, data e as listas */
+.campo-form input,
+.campo-form select {
+    font-family: inherit;
+    font-size: 0.92rem;
+    padding: 10px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--texto);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* fazer o contorno verde quando o campo for selecionado */
+.campo-form input:focus-visible,
+.campo-form select:focus-visible{
+    outline: 2px solid var(--verde-principal);
+    outline-offset: 2px;
+}
+
+/* Erick (correção) - área dos botões do formulário (salvar e cancelar edição) */
+.acoes-form{
+    /* ocupa as 2 colunas */
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* button que vai salvar */
+#form-lancamento button[type="submit"]{
+    font-family: "Poppins", Arial, sans-serif;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--verde-principal);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#form-lancamento button[type="submit"]:hover{
+    background-color: var(--verde-escuro);
+}
+
+/* aparência do botão quando estiver desabilitado */
+#form-lancamento button[type="submit"]:disabled{
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Erick (correção) - botão para cancelar a edição de um lançamento */
+.btn-cancelar{
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 12px 18px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--texto-suave);
+    cursor: pointer;
+}
+
+.btn-cancelar:hover{
+    background-color: var(--fundo);
+}
+
+/* Erick (correção) - garante que elementos com o atributo hidden fiquem escondidos */
+[hidden]{
+    display: none !important;
+}
+
+
+/* TABELA DE LANCAMENTOS */
+
+/* se a tabela for maior que a tela, rola de lado em vez de estourar */
+.tabela-rolagem{
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* a tabela ocupa a largura toda da caixa */
+.tabela-lancamentos{
+    width: 100%;
+    /* junta as bordas das celulas */
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+/* titulos do cabecalho da tabela */
+.tabela-lancamentos th{
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+    padding: 10px 12px;
+    border-bottom: 2px solid var(--borda);
+    white-space: nowrap;
+}
+
+/* celulas das linhas */
+.tabela-lancamentos td{
+    padding: 12px;
+    border-bottom: 1px solid var(--borda);
+}
+
+/* passar o mouse por cima destaca a linha */
+.tabela-lancamentos tbody tr:hover{
+    background-color: #f3f7f4;
+}
+
+/* cores dos valores de receita e despesa */
+.valor-receita{
+    color: var(--verde-principal);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.valor-despesa{
+    color: var(--vermelho);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* botoes Editar e Excluir (o JS vai criar depois) */
+.btn-acao{
+    font-family: inherit;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    margin-right: 6px;
+    margin-bottom: 4px;
+}
+
+.btn-editar{
+    background-color: var(--verde-principal);
+}
+
+.btn-excluir{
+    background-color: var(--vermelho);
+}
+
+.btn-acao:hover{
+    opacity: 0.85;
+}
+
+/* Para celular, um campo abaixo do outro */
+@media (max-width: 720px){
+    #form-lancamento{
+        grid-template-columns: 1fr;
+    }
+
+    /* evita que a tabela ultrapasse a largura da tela */
+    .tabela-lancamentos{
+        min-width: 600px;
+    }
+
+    /* botão ocupa a largura disponível no celular */
+    #form-lancamento button[type="submit"]{
+        flex: 1;
+    }
+}

@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Faz o site se ajustar à largura da tela -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lançamentos | TechFin</title>
+
+  <!-- Fontes: Poppins (títulos) e Montserrat (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Ícones online (Font Awesome). -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <!-- Estilos gerais do TechFin (CSS localizado na raiz do projeto) -->
+  <link rel="stylesheet" href="../css/style.css">
+
+  <!-- Erick - ligação aos estilos da página no CSS -->
+  <link rel="stylesheet" href="css/lancamentos.css">
+</head>
+
+<body class="area-logada">
+
+  <!-- A div "pagina" junta o menu lateral e o conteúdo lado a lado -->
+  <div class="pagina">
+
+    <!-- MENU LATERAL (igual em todas as páginas internas)
+         A classe "ativo" destaca a página em que estamos. -->
+    <aside class="menu-lateral">
+      <div class="marca">
+        <img src="../img/logo.png" alt="Logo do TechFin" class="logo-marca">
+        <span>TechFin</span>
+      </div>
+      <nav>
+        <a href="../dashboard/dashboard.html"><i class="fa-solid fa-house"></i>Dashboard</a>
+        <a href="../lancamentos/lancamentos.html" class="ativo"><i class="fa-solid fa-right-left"></i>Lançamentos</a>
+        <a href="../categorias/categorias.html"><i class="fa-solid fa-layer-group"></i>Categorias</a>
+        <a href="../metas/metas.html"><i class="fa-solid fa-bullseye"></i>Metas</a>
+        <a href="../relatorios/relatorios.html"><i class="fa-solid fa-chart-simple"></i>Relatórios</a>
+        <a href="../sobre/sobre.html"><i class="fa-solid fa-circle-info"></i>Sobre</a>
+        <a href="../login/login.html" class="sair"><i class="fa-solid fa-right-from-bracket"></i>Sair</a>
+      </nav>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo">
+
+      <!-- Erick - alteração em lançamentos, nomeado e sinalizado o "cadastre" -->
+      <header class="topo">
+        <div>
+          <h1>Lançamentos</h1>
+          <p>Cadastre suas receitas e despesas.</p>
+        </div>
+
+        <!-- Sino de notificações e ícone do usuário (canto direito) -->
+        <div class="topo-acoes">
+          <i class="fa-regular fa-bell"></i>
+          <i class="fa-solid fa-circle-user avatar"></i>
+        </div>
+      </header>
+
+      <!-- Formulário de cadastro de lançamentos, inseri "descrição" e "receita e despesa" -->
+      <section class="painel">
+        <h2>Novo lançamento</h2>
+
+        <form id="form-lancamento">
+
+          <!-- Erick - primeiro campo: descrição -->
+          <div class="campo-form">
+            <label for="descricao">Descrição</label>
+            <input type="text" id="descricao" placeholder="Ex.: Mercado" required>
+          </div>
+
+          <!-- Erick - segundo campo: valor -->
+          <!-- O step permite centavos e o min impede valores negativos ou zero -->
+          <div class="campo-form">
+            <label for="valor">Valor</label>
+            <input type="number" id="valor" step="0.01" min="0.01" required>
+          </div>
+
+          <!-- Erick - terceiro campo: tipo -->
+          <div class="campo-form">
+            <label for="tipo">Tipo</label>
+            <select id="tipo" required>
+              <option value="receita">Receita</option>
+              <option value="despesa">Despesa</option>
+            </select>
+          </div>
+
+          <!-- Erick - quarta categoria: opções serão carregadas pelo JavaScript com base nas categorias cadastradas -->
+          <div class="campo-form">
+            <label for="categoria">Categoria</label>
+            <select id="categoria" required>
+              <option value="">Selecione uma categoria</option>
+            </select>
+          </div>
+
+          <!-- Erick - quinto campo: data, tem que ter o dia para controle -->
+          <div class="campo-form">
+            <label for="data">Data</label>
+            <input type="date" id="data" required>
+          </div>
+
+          <!-- Erick - botão para enviar o formulário -->
+          <div class="acoes-form">
+            <button type="submit">Salvar lançamento</button>
+            <button type="button" id="botao-cancelar" class="btn-cancelar" hidden>Cancelar edição</button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- Erick - tabela que mostra os lançamentos cadastrados -->
+      <section class="painel">
+        <h2>Meus lançamentos</h2>
+
+        <!-- Erick - essa div deixa a tabela rolar de lado no celular -->
+        <div class="tabela-rolagem">
+          <table class="tabela-lancamentos">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Descrição</th>
+                <th>Categoria</th>
+                <th>Tipo</th>
+                <th>Valor</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+
+            <!-- Erick - o JavaScript cria as linhas aqui -->
+            <tbody id="corpo-tabela">
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Erick - aviso aparece quando não há lançamentos -->
+        <p class="vazio" id="aviso-vazio">Nenhum lançamento cadastrado ainda.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- SCRIPTS: o storage.js primeiro, porque o lancamentos.js vai usar funções dele -->
+  <!-- Erick - caminho atualizado para acessar o armazenamento compartilhado -->
+  <script src="../js/storage.js"></script>
+
+  <!-- Erick - código da página Lançamentos -->
+  <script src="js/lancamentos.js"></script>
+
+</body>
+</html>

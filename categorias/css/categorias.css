@@ -1,0 +1,444 @@
+
+/* CSS da página Categorias - Erick */
+
+/* FONTES E CORES DO TECHFIN */
+
+:root {
+    --fonte-titulo: 'Poppins', sans-serif;
+    --fonte-texto: 'Montserrat', sans-serif;
+
+    --verde-escuro: #0F3D2E;
+    /* Erick (correção) - cores ajustadas para ficarem iguais às do style.css do grupo (Dashboard/Lançamentos) */
+    --verde-principal: #2E7D5B;
+    --verde-apoio: #34D399;
+
+    --fundo-pagina: #F8F9F6;
+    --fundo-branco: #FFFFFF;
+    --fundo-verde: #E8F5EE;
+
+    --texto-principal: #1f2a24;
+    --texto-secundario: #5b6b62;
+
+    --cor-borda: #e3e9e4;
+    --vermelho: #c0392b;
+}
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--fundo-pagina);
+    font-family: var(--fonte-texto);
+    color: var(--texto-principal);
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    font-family: var(--fonte-titulo);
+}
+
+/* ORGANIZAÇÃO DA PÁGINA */
+
+.pagina {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENU LATERAL */
+
+.menu-lateral {
+    width: 230px;
+    flex-shrink: 0;
+    background-color: var(--verde-escuro);
+    color: #fff;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.menu-lateral .marca {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 32px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.2;
+}
+
+.logo-marca {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.menu-lateral nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.menu-lateral a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    color: #d7ece0;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.menu-lateral a i {
+    width: 20px;
+    text-align: center;
+}
+
+.menu-lateral a:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.menu-lateral a.ativo {
+    background-color: var(--verde-principal);
+    color: #fff;
+    font-weight: 600;
+}
+
+.menu-lateral .sair {
+    margin-top: auto;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.conteudo {
+    flex: 1;
+    padding: 32px 40px;
+    min-width: 0;
+}
+
+/* CABEÇALHO */
+
+.topo {
+    min-height: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.topo h1 {
+    color: var(--verde-escuro);
+    font-size: 1.7rem;
+}
+
+.topo p {
+    color: var(--texto-secundario);
+    font-size: 0.92rem;
+}
+
+.topo-acoes {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 1.15rem;
+    color: var(--verde-escuro);
+}
+
+.avatar {
+    font-size: 2rem;
+    color: var(--verde-principal);
+}
+
+/* PAINÉIS */
+
+.painel {
+    background-color: #fff;
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(15, 61, 46, 0.06);
+}
+
+.painel h2 {
+    color: var(--verde-escuro);
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+}
+
+.descricao-painel {
+    color: var(--texto-secundario);
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+}
+
+/* FORMULÁRIO */
+
+#form-categoria {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 20px;
+}
+
+.campo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo-form label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--texto-secundario);
+}
+
+.campo-form input,
+.campo-form select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.92rem;
+    padding: 11px 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--texto-principal);
+}
+
+.campo-form input:focus-visible,
+.campo-form select:focus-visible {
+    outline: 2px solid var(--verde-principal);
+    outline-offset: 2px;
+}
+
+/* BOTÕES DO FORMULÁRIO */
+
+.acoes-form {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#botao-salvar {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--verde-principal);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#botao-salvar:hover {
+    background-color: var(--verde-escuro);
+}
+
+.btn-cancelar {
+    font-family: var(--fonte-texto);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 12px 18px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--texto-secundario);
+    cursor: pointer;
+}
+
+.btn-cancelar:hover {
+    background-color: var(--fundo-pagina);
+}
+
+/* TÍTULO DA LISTA */
+
+.titulo-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.titulo-lista .descricao-painel {
+    margin-bottom: 16px;
+}
+
+.contador {
+    background-color: var(--fundo-verde);
+    color: var(--verde-escuro);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+/* LISTA DE CATEGORIAS */
+
+.lista-categorias {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.item-categoria {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+    background-color: #fff;
+}
+
+.info-categoria {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.icone-categoria {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background-color: var(--fundo-verde);
+    color: var(--verde-principal);
+    font-size: 1.1rem;
+}
+
+.info-categoria h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 0.9rem;
+    color: var(--verde-escuro);
+    overflow-wrap: anywhere;
+}
+
+.tipo-categoria {
+    display: inline-block;
+    margin-top: 3px;
+    font-size: 0.75rem;
+    color: var(--texto-secundario);
+}
+
+.acoes-categoria {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.btn-acao {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 7px;
+    color: #fff;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-editar {
+    background-color: var(--verde-principal);
+}
+
+.btn-excluir {
+    background-color: var(--vermelho);
+}
+
+.btn-acao:hover {
+    opacity: 0.8;
+}
+
+/* AVISO DE LISTA VAZIA */
+
+.vazio {
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    padding: 16px 0;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
+    .lista-categorias {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 720px) {
+
+    .pagina {
+        flex-direction: column;
+    }
+
+    .menu-lateral {
+        width: 100%;
+        height: auto;
+        position: static;
+        padding: 15px;
+    }
+
+    .menu-lateral .marca {
+        margin-bottom: 15px;
+    }
+
+    .menu-lateral nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .menu-lateral a {
+        font-size: 0.8rem;
+    }
+
+    .menu-lateral .sair {
+        margin-top: 0;
+    }
+
+    .conteudo {
+        padding: 22px 18px;
+    }
+
+    #form-categoria {
+        grid-template-columns: 1fr;
+    }
+
+    .acoes-form {
+        grid-column: auto;
+    }
+
+    .item-categoria {
+        align-items: flex-start;
+    }
+
+}
+
+/* GARANTIR QUE ELEMENTOS COM HIDDEN FIQUEM OCULTOS */
+
+[hidden] {
+    display: none !important;
+}

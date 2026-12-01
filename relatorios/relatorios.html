@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Faz o site se ajustar à largura da tela do celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatórios | TechFin</title>
+
+  <!-- Fontes do Google: Poppins (títulos) e Montserrat (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Ícones online (Font Awesome). Para usar: <i class="fa-solid fa-NOME"></i>.
+       Lista de nomes: fontawesome.com/icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <!-- Estilos do grupo -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="area-logada">
+  <div class="pagina">
+
+    <!-- MENU LATERAL (igual em todas as páginas internas)
+         A classe "ativo" destaca a página em que estamos. -->
+    <aside class="menu-lateral">
+      <div class="marca">
+        <img src="../img/logo.png" alt="Logo do TechFin" class="logo-marca">
+        <span>TechFin</span>
+      </div>
+      <nav>
+        <a href="../dashboard/dashboard.html"><i class="fa-solid fa-house"></i>Dashboard</a>
+        <a href="../lancamentos/lancamentos.html"><i class="fa-solid fa-right-left"></i>Lançamentos</a>
+        <a href="../categorias/categorias.html"><i class="fa-solid fa-layer-group"></i>Categorias</a>
+        <a href="../metas/metas.html"><i class="fa-solid fa-bullseye"></i>Metas</a>
+        <a href="../relatorios/relatorios.html" class="ativo"><i class="fa-solid fa-chart-simple"></i>Relatórios</a>
+        <a href="../sobre/sobre.html"><i class="fa-solid fa-circle-info"></i>Sobre</a>
+        <a href="../login/login.html" class="sair"><i class="fa-solid fa-right-from-bracket"></i>Sair</a>
+      </nav>
+    </aside>
+
+    <main class="conteudo">
+
+      <!-- ===== TOPO: TÍTULO + FILTRO DE PERÍODO =====
+           O JS vai "escutar" o select (evento change) e recalcular
+           tudo conforme o período escolhido. -->
+      <header class="topo">
+        <div>
+          <h1>Relatórios</h1>
+          <p>Acompanhe a evolução das suas finanças.</p>
+        </div>
+
+        <div class="filtro">
+          <label for="filtro-periodo">Período:</label>
+          <select id="filtro-periodo">
+            <option value="mes-atual">Este mês</option>
+            <option value="3-meses">Últimos 3 meses</option>
+            <option value="6-meses" selected>Últimos 6 meses</option>
+            <option value="ano">Este ano</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- ===== INDICADORES DO PERÍODO =====
+           Mesmo visual do Dashboard (classe "cartao").
+           O valor inicial R$ 0,00 é trocado pelo JS. -->
+      <section class="resumo">
+        <div class="cartao receitas">
+          <i class="fa-solid fa-arrow-trend-up cartao-icone"></i>
+          <div class="cartao-texto">
+            <span>Receitas</span>
+            <strong id="relatorio-receitas">R$ 0,00</strong>
+          </div>
+        </div>
+        <div class="cartao despesas">
+          <i class="fa-solid fa-arrow-trend-down cartao-icone"></i>
+          <div class="cartao-texto">
+            <span>Despesas</span>
+            <strong id="relatorio-despesas">R$ 0,00</strong>
+          </div>
+        </div>
+        <div class="cartao saldo">
+          <i class="fa-solid fa-wallet cartao-icone"></i>
+          <div class="cartao-texto">
+            <span>Saldo</span>
+            <strong id="relatorio-saldo">R$ 0,00</strong>
+          </div>
+        </div>
+      </section>
+
+      <div class="grade">
+
+        <!-- ===== GRÁFICO DE LINHA: EVOLUÇÃO DO SALDO =====
+             O <canvas> é uma "tela em branco". O Chart.js desenha
+             o gráfico dentro dele. O relatorios.js monta os dados. -->
+        <section class="painel">
+          <h2>Evolução do saldo</h2>
+          <div class="caixa-grafico">
+            <canvas id="grafico-evolucao"></canvas>
+          </div>
+        </section>
+
+        <!-- ===== ROSCA: DESPESAS POR CATEGORIA ===== -->
+        <section class="painel">
+          <h2>Despesas por categoria</h2>
+          <div class="area-rosca">
+            <div class="rosca" id="relatorio-grafico-categorias" data-total="R$ 0,00"></div>
+            <ul class="legenda" id="relatorio-legenda-categorias">
+              <!-- O JS cria as linhas da legenda -->
+            </ul>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- SCRIPTS: primeiro a biblioteca Chart.js (desenha o gráfico de linha),
+       depois o storage.js (funções do LocalStorage) e por último o nosso código -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="js/relatorios.js"></script>
+</body>
+</html>

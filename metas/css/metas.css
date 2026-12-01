@@ -1,0 +1,279 @@
+
+/* Estilos da página Metas - Erick */
+
+/* Espaço dos paineis da pagina */
+.conteudo .painel{
+    margin-bottom: 24px;
+}
+
+/* Para o form-meta virar uma grade de 2 colunas */
+#form-meta{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* 16 px entre as linha e 20 px entre as colunas */
+    gap: 16px 20px;
+}
+
+/* para organizar cada campo, colocar label em cima e input embaixo */
+.campo-form{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+/* texto de cada campo acima */
+.campo-form label{
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+}
+
+/* aparencia dos campos: texto, numero e data */
+.campo-form input{
+    font-family: inherit;
+    font-size: 0.92rem;
+    padding: 10px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--texto);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* fazer o contorno verde quando o campo for selecionado */
+.campo-form input:focus-visible{
+    outline: 2px solid var(--verde-principal);
+    outline-offset: 2px;
+}
+
+/* area dos botoes do formulario (ocupa as 2 colunas) */
+.acoes-form{
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* button que vai salvar */
+#botao-salvar{
+    font-family: "Poppins", Arial, sans-serif;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--verde-principal);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#botao-salvar:hover{
+    background-color: var(--verde-escuro);
+}
+
+/* botao para cancelar a edicao */
+.btn-cancelar{
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 12px 18px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--texto-suave);
+    cursor: pointer;
+}
+
+.btn-cancelar:hover{
+    background-color: var(--fundo);
+}
+
+/* garante que elementos com o atributo hidden fiquem escondidos */
+[hidden]{
+    display: none !important;
+}
+
+
+/* TITULO DA LISTA */
+
+.titulo-lista{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+/* o h2 do painel ja tem margem embaixo no style.css, aqui tiramos */
+.titulo-lista h2{
+    margin-bottom: 0;
+}
+
+/* etiqueta com a quantidade de metas */
+.contador{
+    background-color: #e8f5ee;
+    color: var(--verde-escuro);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+
+/* CARTOES DAS METAS */
+
+/* as metas ficam em 2 colunas */
+.lista-metas{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.item-meta{
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 16px;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+/* nome da meta + etiqueta de status lado a lado */
+.meta-topo{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.meta-topo h3{
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 0.95rem;
+    color: var(--verde-escuro);
+    overflow-wrap: anywhere;
+}
+
+/* etiqueta de status (concluida, atrasada, em andamento) */
+.status-meta{
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.status-andamento{
+    background-color: #e8f5ee;
+    color: var(--verde-escuro);
+}
+
+.status-concluida{
+    background-color: var(--verde-principal);
+    color: #fff;
+}
+
+.status-atrasada{
+    background-color: var(--rosa-alerta);
+    color: var(--vermelho);
+}
+
+/* BARRA DE PROGRESSO
+   a barra de fora e cinza; a de dentro e verde e tem a largura igual ao % */
+.barra-progresso{
+    width: 100%;
+    height: 12px;
+    background-color: #e3e9e4;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.barra-preenchida{
+    height: 100%;
+    background-color: var(--verde-principal);
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+/* meta concluida: barra mais escura */
+.barra-preenchida.completa{
+    background-color: var(--verde-escuro);
+}
+
+/* texto "R$ 500,00 de R$ 1.000,00" e a porcentagem */
+.meta-valores{
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+}
+
+.meta-valores strong{
+    font-family: "Poppins", Arial, sans-serif;
+    color: var(--verde-principal);
+}
+
+/* textos menores: quanto falta e prazo */
+.meta-detalhe{
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+}
+
+/* botoes Adicionar valor, Editar e Excluir */
+.acoes-meta{
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.btn-acao{
+    font-family: inherit;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+}
+
+.btn-adicionar{
+    background-color: var(--verde-escuro);
+}
+
+.btn-editar{
+    background-color: var(--verde-principal);
+}
+
+.btn-excluir{
+    background-color: var(--vermelho);
+}
+
+.btn-acao:hover{
+    opacity: 0.85;
+}
+
+
+/* Para telas menores, as metas ficam uma embaixo da outra */
+@media (max-width: 900px){
+    .lista-metas{
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Para celular, um campo abaixo do outro */
+@media (max-width: 720px){
+    #form-meta{
+        grid-template-columns: 1fr;
+    }
+
+    #botao-salvar{
+        flex: 1;
+    }
+}
